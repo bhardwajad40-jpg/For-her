@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>The Chemistry of Us</title>
+<meta name="claude:search" content="A romantic interactive gift story in seven chapters: a periodic table of us, a love reaction, a heart-catching game, a typed love letter, open-when envelopes, and a star certificate with love coupons. Dark, dreamy, mobile-friendly.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#070b1f;--ink:#f4efff;--soft:#b9b4d8;--gold:#ffd98a;--rose:#ff8fb1;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font-family:Georgia,'Times New Roman',serif;overflow:hidden}
+#bg{position:fixed;inset:0;width:100%;height:100%;z-index:0}
+section{position:absolute;inset:0;z-index:1;display:none;overflow-y:auto;text-align:center;padding:28px 20px 100px}
+section.on{display:block;animation:fade .6s}
+@keyframes fade{from{opacity:0;transform:translateY(12px)}}
+.w{max-width:420px;margin:0 auto}
+.mid{min-height:70vh;display:flex;flex-direction:column;justify-content:center;align-items:center}
+h1{font-size:clamp(30px,8vw,48px);font-weight:400;margin:0 0 12px;color:var(--gold)}
+h2{font-size:26px;font-weight:400;margin:0 0 8px;color:var(--gold)}
+p{color:var(--soft);line-height:1.65;margin:0 0 16px}
+.tag{font-size:12px;letter-spacing:3px;color:var(--rose);text-transform:uppercase;margin-bottom:8px}
+.btn{background:linear-gradient(135deg,var(--rose),#b58cff);color:#150c24;border:0;border-radius:999px;padding:13px 28px;font:600 16px Georgia,serif;cursor:pointer}
+.btn:disabled{opacity:.35}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:14px}
+.el{perspective:600px;height:130px;cursor:pointer}
+.in{position:relative;width:100%;height:100%;transition:transform .6s;transform-style:preserve-3d}
+.el.f .in{transform:rotateY(180deg)}
+.fa,.ba{position:absolute;inset:0;backface-visibility:hidden;border-radius:14px;padding:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;border:1px solid}
+.fa{background:#14193a}
+.ba{transform:rotateY(180deg);background:#1d2150;font-size:13px;line-height:1.4;color:var(--ink)}
+.fa b{font-size:38px;font-weight:400}
+.fa i{font-style:normal;font-size:12px;color:var(--soft)}
+.fa u{position:absolute;top:8px;left:10px;font-size:11px;text-decoration:none;color:var(--soft)}
+#beak{font-size:90px;margin:10px 0;transition:transform .4s}
+#beak.mix{animation:shake .5s 4}
+@keyframes shake{25%{transform:rotate(-12deg)}75%{transform:rotate(12deg)}}
+#res{min-height:130px;color:var(--ink);line-height:1.8}
+#area{position:relative;height:50vh;overflow:hidden;border-radius:16px;background:#ffffff0d;margin:12px 0}
+.fall{position:absolute;font-size:34px;border:0;background:none;cursor:pointer;transition:top 3s linear}
+#letter{text-align:left;background:#14193a;border:1px solid #ffd98a44;border-radius:16px;padding:20px;min-height:260px;color:var(--ink);line-height:1.75;white-space:pre-wrap;font-size:16px}
+.env{background:#14193a;border:1px solid var(--rose);color:var(--ink);border-radius:14px;padding:16px;font:16px Georgia,serif;cursor:pointer;display:block;width:100%;margin-bottom:10px}
+.env.d{opacity:.55;border-style:dashed}
+#card{position:fixed;inset:0;z-index:5;background:#000b;display:none;align-items:center;justify-content:center;padding:24px}
+#card.on{display:flex}
+.box{background:#14193a;border:1px solid #ffd98a55;border-radius:20px;padding:26px 22px;max-width:380px;text-align:center;box-shadow:0 0 40px #b58cff33}
+.box p{color:var(--ink)}
+.cert{border:2px solid var(--gold);border-radius:16px;padding:22px 16px;background:linear-gradient(160deg,#1b1f4a,#0f1230);margin:16px 0 22px}
+.cert .big{font-size:28px;color:var(--gold);margin:6px 0}
+.cert small{color:var(--soft);display:block;line-height:1.6}
+.cp{display:block;width:100%;background:#14193a;border:1px dashed var(--rose);color:var(--ink);border-radius:14px;padding:14px;font:16px Georgia,serif;cursor:pointer;margin-bottom:10px;text-align:left}
+.cp.d{opacity:.5;text-decoration:line-through;border-style:solid}
+nav{position:fixed;left:0;right:0;bottom:0;z-index:4;display:flex;align-items:center;justify-content:space-between;padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px));background:linear-gradient(transparent,#070b1f 40%)}
+nav button{background:none;border:1px solid #ffffff33;color:var(--ink);border-radius:999px;padding:9px 18px;font:15px Georgia,serif;cursor:pointer}
+nav button:disabled{opacity:.25}
+#dots{display:flex;gap:7px}
+#dots i{width:8px;height:8px;border-radius:50%;background:#ffffff33}
+#dots i.on{background:var(--gold)}
+.heart{position:fixed;bottom:-30px;z-index:9;font-size:24px;animation:up 4s linear forwards;pointer-events:none}
+@keyframes up{to{transform:translateY(-110vh) rotate(25deg);opacity:0}}
+</style></head>
+<body>
+<canvas id="bg"></canvas>
+
+<section class="on"><div class="w mid">
+<div class="tag">A gift in seven chapters</div>
+<h1 id="hi">Hey, you</h1>
+<p>I’m a chemistry student, so I did what I know: I ran an experiment to figure out why you’re so impossible to stop thinking about. The results are in. Ready?</p>
+<button class="btn" onclick="go(1)">Begin the experiment ✨</button>
+</div></section>
+
+<section><div class="w">
+<div class="tag">Chapter 1</div><h2>The Periodic Table of Us</h2>
+<p>Eight elements I discovered because of you. Tap each to read its properties.</p>
+<div class="grid" id="tbl"></div>
+</div></section>
+
+<section><div class="w mid">
+<div class="tag">Chapter 2</div><h2>The Reaction</h2>
+<p>What happens when you and I are combined?</p>
+<div id="beak">🧪</div>
+<button class="btn" id="mixb" onclick="mix()">Mix us together</button>
+<p id="res"></p>
+</div></section>
+
+<section><div class="w">
+<div class="tag">Chapter 3</div><h2>Catch My Heart</h2>
+<p>Catch 10 hearts in 20 seconds to unlock the next chapter.</p>
+<div id="area"></div>
+<p id="sc">Score: 0 · Time: 20</p>
+<button class="btn" id="gb" onclick="startGame()">Start</button>
+</div></section>
+
+<section><div class="w">
+<div class="tag">Chapter 4</div><h2>A Letter, Just for You</h2>
+<div id="letter"></div>
+<p style="margin-top:10px"><small>Tap the letter to skip the typing</small></p>
+</div></section>
+
+<section><div class="w">
+<div class="tag">Chapter 5</div><h2>Open When…</h2>
+<p>Five envelopes for the moments I can’t be there.</p>
+<div id="envs"></div>
+</div></section>
+
+<section><div class="w">
+<div class="tag">Chapter 6</div><h1>You did it 💫</h1>
+<p>Every chapter, every heart. So I owe you the universe, or at least a small piece of it.</p>
+<div class="cert">
+<small>OFFICIAL STAR CERTIFICATE</small>
+<div class="big" id="cn">Star</div>
+<small>The brightest star in my whole sky,<br>named for the most beautiful girl in it.<br><span id="cd"></span><br>Coordinates: 100% imaginary, 100% true.</small>
+</div>
+<p>And three coupons, valid forever. Tap to redeem:</p>
+<div id="cps"></div>
+<p style="margin-top:24px;color:var(--gold)">Result of the experiment: I love you. Reproducible every single day. ❤️</p>
+</div></section>
+
+<div id="card"><div class="box"><h2 id="ct"></h2><p id="cm"></p><button class="btn" onclick="this.closest('#card').classList.remove('on')">Close</button></div></div>
+
+<nav><button id="bk" onclick="go(cur-1)">← Back</button><div id="dots"></div><button id="nx" onclick="go(cur+1)">Next →</button></nav>
+
+<script>
+var NAME=(decodeURIComponent(location.hash.slice(1))||'Love').replace(/[-_]/g,' ');
+var $=function(i){return document.getElementById(i)},secs=document.querySelectorAll('section'),cur=0,won=false,typed=false;
+$('hi').textContent='Hey, '+NAME;$('cn').textContent='Star '+NAME;
+$('cd').textContent=new Date().toLocaleDateString('en',{day:'numeric',month:'long',year:'numeric'});
+secs.forEach(function(){var d=document.createElement('i');$('dots').appendChild(d)});
+function go(n){if(n<0||n>=secs.length)return;if(n===4&&!won&&cur<4)return;
+cur=n;secs.forEach(function(s,i){s.classList.toggle('on',i===n);s.scrollTop=0});
+document.querySelectorAll('#dots i').forEach(function(d,i){d.classList.toggle('on',i===n)});
+$('bk').disabled=n===0;$('nx').disabled=n===secs.length-1||(n===3&&!won);
+$('bk').style.visibility=n===0?'hidden':'visible';
+if(n===4)typeLetter();if(n===secs.length-1)hearts(25)}
+go(0);
+var E=[['Sm','Smile','01','Lights up any room. Rated 100% effective against my bad days.',330],
+['Ha','Hugs','02','Highly addictive. Only side effect: not wanting to let go.',10],
+['Ki','Kisses','03','Unstable in the best way. Reacts strongly with my heartbeat.',350],
+['La','Laughter','04','Spreads faster than any gas. Extremely contagious.',45],
+['Ca','Care','05','Found in rare abundance in you. Never runs out.',150],
+['Tr','Trust','06','Stable at every temperature and pressure I’ve tested.',200],
+['Pa','Patience','07','Needed in huge quantities to handle me. You have it all.',270],
+['Yo','You','08','The rarest element on Earth. Discovered by me, patent pending.',40]];
+E.forEach(function(e){var d=document.createElement('div');d.className='el';
+d.innerHTML='<div class="in"><div class="fa" style="border-color:hsl('+e[4]+',80%,70%);color:hsl('+e[4]+',90%,78%)"><u>'+e[2]+'</u><b>'+e[0]+'</b><i>'+e[1]+'</i></div><div class="ba" style="border-color:hsl('+e[4]+',80%,70%)">'+e[3]+'</div></div>';
+d.onclick=function(){d.classList.toggle('f')};$('tbl').appendChild(d)});
+function mix(){var b=$('beak');b.classList.add('mix');$('mixb').disabled=true;$('res').textContent='';
+setTimeout(function(){b.classList.remove('mix');b.textContent='💖';hearts(14);
+$('res').innerHTML='<b style="color:var(--gold)">You + Me → Love + Happiness + Infinite Energy</b><br>ΔH &lt; 0 (very exothermic 🔥)<br>Reaction rate: always increasing<br>Reversible? Absolutely not.';},2100)}
+var sc=0,tm=20,iv,ti,play=false;
+function startGame(){sc=0;tm=20;play=true;$('gb').disabled=true;upd();clearInterval(iv);clearInterval(ti);iv=setInterval(spawn,520);ti=setInterval(function(){tm--;upd();if(tm<=0)end(false)},1000)}
+function upd(){$('sc').textContent='Score: '+sc+' · Time: '+tm}
+function spawn(){var a=$('area'),h=document.createElement('button');h.className='fall';h.textContent=['❤️','💖','💗','💘'][Math.floor(Math.random()*4)];h.style.left=(Math.random()*80+4)+'%';h.style.top='-40px';a.appendChild(h);
+requestAnimationFrame(function(){requestAnimationFrame(function(){h.style.top=a.clientHeight+'px'})});
+h.onclick=function(){if(!play)return;sc++;upd();h.remove();if(sc>=10)end(true)};setTimeout(function(){h.remove()},3300)}
+function end(w){clearInterval(iv);clearInterval(ti);play=false;$('area').innerHTML='';
+if(w){won=true;$('sc').textContent='You caught my heart. Again. 💘 Chapter unlocked!';$('gb').style.display='none';$('nx').disabled=false;hearts(10)}
+else{$('sc').textContent='So close! Score: '+sc+'. Try again?';$('gb').disabled=false;$('gb').textContent='Try again'}}
+var L=['My dearest '+NAME+',','I tried to write this a hundred ways and none of them were good enough, so I’ll just say it plainly.','Before you, I didn’t know a person could make an ordinary day feel like something worth saving. You laugh and the whole world gets quieter, softer, better.','Thank you for your patience, for your kindness, and for choosing me on the days I make it hard. You are the best thing that has happened to me.','I can’t promise a perfect life. I can promise to show up, to listen, and to keep choosing you. Always.','Yours, forever and a day. ❤️'];
+var tt;function typeLetter(){if(typed)return;typed=true;var full=L.join('\n\n'),i=0,el=$('letter');
+el.onclick=function(){i=full.length};
+tt=setInterval(function(){i++;el.textContent=full.slice(0,i);if(i>=full.length)clearInterval(tt)},28)}
+var O=[['Open when you miss me','Close your eyes and picture my terrible hugging technique. Now you know I’m thinking of you too. Call me, I’m already smiling.'],
+['Open when you’re sad','You’re allowed to be sad, and you’re never alone in it. I’m always on your side. Take a deep breath. I’ve got you.'],
+['Open when you can’t sleep','Imagine us on a quiet beach under a sky full of stars. I’m next to you. Sleep well, my love.'],
+['Open when you need a laugh','Remember the silliest thing we ever did together. Yes, that one. Go ahead, laugh. I know you are.'],
+['Open when you doubt yourself','You are smart, strong and beautiful, and I’m not even exaggerating. I believe in you more than you know.']];
+O.forEach(function(o){var b=document.createElement('button');b.className='env';b.textContent='💌 '+o[0];
+b.onclick=function(){b.classList.add('d');$('ct').textContent=o[0];$('cm').textContent=o[1];$('card').classList.add('on')};$('envs').appendChild(b)});
+['One dinner, my treat 🍝','A whole day: phones away, cuddles on','A movie night, you pick, zero complaints 🎬'].forEach(function(t){
+var c=document.createElement('button');c.className='cp';c.textContent=t;c.onclick=function(){c.classList.add('d');c.textContent='Redeemed ✓ '+t;hearts(8)};$('cps').appendChild(c)});
+function hearts(n){for(var i=0;i<n;i++)(function(i){setTimeout(function(){var h=document.createElement('div');h.className='heart';h.textContent=['💖','✨','💫','💗'][i%4];h.style.left=Math.random()*95+'%';document.body.appendChild(h);setTimeout(function(){h.remove()},4200)},i*120)})(i)}
+var cv=$('bg'),x=cv.getContext('2d'),W,H,st=[],sh=null;
+function rs(){var d=window.devicePixelRatio||1;W=innerWidth;H=innerHeight;cv.width=W*d;cv.height=H*d;x.setTransform(d,0,0,d,0,0);st=[];for(var i=0;i<140;i++)st.push({x:Math.random()*W,y:Math.random()*H,r:Math.random()*1.4+.3,p:Math.random()*6})}
+addEventListener('resize',rs);rs();
+(function f(t){x.clearRect(0,0,W,H);var g=x.createRadialGradient(W/2,H,0,W/2,H,H);g.addColorStop(0,'#2a1b4d');g.addColorStop(1,'#070b1f');x.fillStyle=g;x.fillRect(0,0,W,H);
+st.forEach(function(s){x.globalAlpha=.4+.6*Math.abs(Math.sin(t/900+s.p));x.fillStyle='#fff';x.beginPath();x.arc(s.x,s.y,s.r,0,7);x.fill()});
+if(!sh&&Math.random()<.004)sh={x:Math.random()*W,y:0,l:0};
+if(sh){sh.x-=9;sh.y+=5;sh.l++;x.globalAlpha=Math.max(0,1-sh.l/40);x.strokeStyle='#ffd98a';x.lineWidth=2;x.beginPath();x.moveTo(sh.x,sh.y);x.lineTo(sh.x+50,sh.y-28);x.stroke();if(sh.l>40)sh=null}
+x.globalAlpha=1;requestAnimationFrame(f)})(0);
+</script>
+</body></html>
